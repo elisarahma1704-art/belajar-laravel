@@ -6,6 +6,7 @@ use App\Http\Controllers\MataKuliahController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\NilaiAkademikController;
 use App\Http\Controllers\LaporanController;
+use App\Http\Controllers\ProfilController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -118,6 +119,8 @@ Route::prefix('laporan')->group(function () {
     Route::get('/pdf', [LaporanController::class, 'exportPdf']);
     Route::get('/excel', [LaporanController::class, 'exportExcel']);
 });
+
+Route::get('/profil', [ProfilController::class, 'index']);
 
 Route::fallback(function () {
     return "<h2 style='color:red; text-align:center; margin-top: 50px;'>
